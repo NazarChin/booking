@@ -1,12 +1,22 @@
 {% extends 'base.html' %}
+
 {% block content %}
+
     <h1>Наші кімнати</h1>
 
     {% for room in rooms %}
-        <h2><a href="{% url 'room_detail' room.id %}">{{ room.name }}</a></h2>
-        <p>{{ room.location }}</p>
-        <p>Ціна: {{ room.price_per_night }} грн за ніч</p>
+        <section class="card" style="max-width: 320px">
+            {% if room.image %}
+                <img src="{{room.image.url}}" class="card-img-top" alt="...">
+            {% endif %}
+            <div class="card-body">
+                <h4 class="card-title">{{room.name}}</h4>
+                <p class="card-text">{{room.location}}</p>
+                <a href="#" class="btn-solid theme-primary">Забронювати</a>
+            </div>
+        </section>
     {% empty %}
         <p>Кімнат поки немає</p>
     {% endfor %}
+
 {% endblock content %}
